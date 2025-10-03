@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te amo niño</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: 'Times New Roman', sans-serif;
+      text-align: center;
+    }
+    h1 {
+      color: #d63384;
+    }
+    .heart {
+      font-size: 80px;
+      cursor: pointer;
+      position: absolute;
+    }
+    #message {
+      margin-top: 60px;
+      font-size: 30px;
+      color: #000000;
+    }
+    #photo {
+      margin-top: 20px;
+      max-width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      display: none; /* Oculta la imagen hasta que haya una */
+    }
+  </style>
+</head>
+<div id="contenedor" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh;">
+  <h1>Haz clic en los corazones</h1>
+  <div id="message">Encuentra todos mis mensajes para ti 💌</div>
+  <img id="photo" src="" alt="Recuerdo lindo">
+</div>
+
+  <script>
+    const mensajes = [
+      {texto: "Niñoooo, te amo muchooo, más de lo que te imaginas. Haces muy felices mis días.", foto: "foto3.png"},
+      {texto: "Amo tu cabellito, tus ojitos cafés, tu mirada, tus cejas, tus labios, tu carita, amo todo todo de ti 💕", foto: "foto4.png"},
+      {texto: "Gracias por estar conmigo en las buenas y en las malas ✨", foto: "foto5.png"},
+      {texto: "Eres mi compañero, mi precioso, mi niño, mi mejor amigo y todo para mi ❤️", foto: "foto6.png"},
+      {texto: "Contigo soy muy muy feliz 🌸", foto: "foto7.png"},
+      {texto: "Mira una de las primeras fotitos que nos tomamos, ¿recuerdas cuando nos quedamos a dormir en la escuela? Amo que vayamos juntando bonitos recuerditos miamor. Hagamos muchos muchos más.", foto: "foto1.png"},
+      {texto: "Mira un niñito preciosoooo, no sabes cuánto lo amooo. Lo quiero hacer muy muy feliz.", foto: "foto2.png"},
+      {texto: "Tienes los ojitos más preciosos de todo el universo"},
+      {texto: "Tengo que admitir que amo nuestras llamaditas en la noche, no sabes lo feliz que me hacen y lo bonito que duermo si sé que estás ahí 📱", foto:"foto8.png"},
+      {texto: "Amo lo que estamos construyendo. A tu lado me veo para toda la vida"}
+    ];
+
+    function crearCorazon() {
+      let heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = Math.random() * window.innerHeight + "px";
+
+      heart.onclick = () => {
+        let msg = mensajes[Math.floor(Math.random() * mensajes.length)];
+        document.getElementById("message").innerText = msg.texto;
+
+        // Si hay foto, mostrarla
+        const photo = document.getElementById("photo");
+        if (msg.foto) {
+          photo.src = msg.foto;
+          photo.style.display = "block";
+        } else {
+          photo.style.display = "none"; // si no tiene, se esconde
+        }
+
+        heart.remove();
+      };
+
+      document.body.appendChild(heart);
+    }
+
+    for (let i = 0; i < 10; i++) {
+      crearCorazon();
+    }
+  </script>
+
+  <footer style="position: fixed; bottom: 10px; width: 100%; text-align: center; font-size: 18px; color: #d63384;">
+    De: Mariana 💕
+  </footer>
+</body>
+</html>
